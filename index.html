@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Eighteenth Chapter</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@300;400;500&family=Lato:ital,wght@0,100;0,300;0,400;1,100;1,300&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS CUSTOM PROPERTIES — LUXURY PALETTE
+   ============================================================ */
+:root {
+  --blush:        #f9e4ec;
+  --blush-mid:    #f2c9d8;
+  --blush-deep:   #e8a0bb;
+  --rose:         #d4708a;
+  --rose-dark:    #b8546e;
+  --champagne:    #f5e6c8;
+  --gold:         #c9a96e;
+  --rose-gold:    #c8846a;
+  --rose-gold-lt: #e8b4a0;
+  --pearl:        #fdf8f5;
+  --pearl-warm:   #faf0e8;
+  --cream:        #f8f0e8;
+  --text-dark:    #2c1a22;
+  --text-mid:     #6b3a4e;
+  --text-light:   #a06080;
+  --glass-bg:     rgba(253,240,235,0.18);
+  --glass-border: rgba(200,132,106,0.22);
+  --shadow-rose:  0 8px 60px rgba(180,80,110,0.15);
+  --shadow-gold:  0 4px 30px rgba(201,169,110,0.2);
+
+  --ff-display:   'Cinzel', serif;
+  --ff-body:      'Cormorant Garamond', serif;
+  --ff-fine:      'Lato', sans-serif;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--pearl);
+  color: var(--text-dark);
+  font-family: var(--ff-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* — Custom Cursor — */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--rose-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: multiply;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+  transform: translate(-50%,-50%);
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(200,132,106,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  transform: translate(-50%,-50%);
+}
+body:hover #cursor { opacity: 1; }
+
+/* ============================================================
+   CANVAS PARTICLES
+   ============================================================ */
+#particle-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+/* ============================================================
+   INTRO SCREEN
+   ============================================================ */
+#intro-screen {
+  position: fixed; inset: 0;
+  z-index: 9000;
+  background: #0a0507;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.77,0,.18,1);
+}
+#intro-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.06);
+}
+
+#intro-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,100,120,0.35) 0%, transparent 70%);
+  animation: pulse-glow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pulse-glow {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+
+#intro-sparkles {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.i-spark {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--rose-gold-lt);
+  border-radius: 50%;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+}
+
+#intro-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+.intro-eyebrow {
+  font-family: var(--ff-fine);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--rose-gold-lt);
+  opacity: 0.7;
+  margin-bottom: 24px;
+  animation: fade-in 2s ease 0.5s both;
+}
+
+.intro-title {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 6vw, 72px);
+  font-weight: 300;
+  color: var(--blush);
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  animation: fade-up 1.8s ease 0.8s both;
+}
+
+.intro-subtitle {
+  font-family: var(--ff-body);
+  font-size: clamp(13px, 2vw, 18px);
+  font-style: italic;
+  color: rgba(240,200,210,0.6);
+  letter-spacing: 0.05em;
+  margin-bottom: 56px;
+  animation: fade-up 1.8s ease 1.1s both;
+}
+
+#begin-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 52px;
+  background: transparent;
+  border: 1px solid rgba(200,132,106,0.6);
+  color: var(--rose-gold-lt);
+  font-family: var(--ff-fine);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  cursor: none;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  animation: fade-up 2s ease 1.5s both;
+}
+#begin-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,132,106,0.15), rgba(200,100,120,0.1));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+#begin-btn:hover::before { transform: scaleX(1); }
+#begin-btn:hover {
+  border-color: var(--rose-gold-lt);
+  color: #fff;
+  box-shadow: 0 0 40px rgba(200,132,106,0.3);
+}
+.btn-diamond {
+  width: 6px; height: 6px;
+  background: var(--rose-gold-lt);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  transition: transform 0.4s ease;
+}
+#begin-btn:hover .btn-diamond { transform: rotate(225deg); }
+
+/* ============================================================
+   MAIN SITE WRAPPER
+   ============================================================ */
+#site-wrapper {
+  opacity: 0;
+  transition: opacity 1.2s ease 0.4s;
+  min-height: 100vh;
+}
+#site-wrapper.revealed { opacity: 1; }
+
+/* ============================================================
+   SHARED UTILITIES
+   ============================================================ */
+.section-label {
+  font-family: var(--ff-fine);
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0.7;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.reveal-text {
+  overflow: hidden;
+  display: block;
+}
+.reveal-text span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1s cubic-bezier(.16,1,.3,1);
+}
+.reveal-text.visible span { transform: translateY(0); }
+
+.fade-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.16,1,.3,1);
+}
+.fade-reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* — Thin gold divider — */
+.gold-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 40px;
+}
+.gold-line.left { margin: 0 0 40px; }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #fdf5f8 0%, #fbedf2 35%, #f8e4ef 65%, #f5dde8 100%);
+}
+
+.hero-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+}
+.hero-orb-1 {
+  width: 70vw; height: 70vw;
+  max-width: 700px; max-height: 700px;
+  background: radial-gradient(circle, rgba(230,160,190,0.25) 0%, transparent 65%);
+  top: -15%; left: -10%;
+  animation: float-orb 9s ease-in-out infinite;
+}
+.hero-orb-2 {
+  width: 50vw; height: 50vw;
+  max-width: 500px; max-height: 500px;
+  background: radial-gradient(circle, rgba(200,169,110,0.18) 0%, transparent 65%);
+  bottom: -10%; right: -5%;
+  animation: float-orb 11s ease-in-out infinite reverse;
+}
+.hero-orb-3 {
+  width: 40vw; height: 40vw;
+  max-width: 400px;
+  background: radial-gradient(circle, rgba(248,200,220,0.22) 0%, transparent 65%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  animation: float-orb 7s ease-in-out infinite 2s;
+}
+@keyframes float-orb {
+  0%,100% { transform: translate(0,0); }
+  33% { transform: translate(3%,4%); }
+  66% { transform: translate(-2%,2%); }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 860px; }
+
+.hero-eyebrow {
+  font-family: var(--ff-fine);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.2s ease 0.2s;
+  display: block;
+  margin-bottom: 28px;
+}
+.hero-eyebrow.visible { opacity: 0.8; transform: translateY(0); }
+
+.hero-name {
+  font-family: var(--ff-display);
+  font-size: clamp(42px, 10vw, 110px);
+  font-weight: 300;
+  color: var(--text-dark);
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+
+/* ✦ Customise: replace "Jamila" with her real name */
+.hero-chapter {
+  font-family: var(--ff-body);
+  font-size: clamp(15px, 3vw, 24px);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--rose-gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.2s ease 0.8s;
+}
+.hero-chapter.visible { opacity: 1; transform: translateY(0); }
+
+.hero-desc {
+  font-family: var(--ff-body);
+  font-size: clamp(14px, 2.2vw, 20px);
+  font-weight: 300;
+  color: var(--text-mid);
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  max-width: 600px;
+  margin: 0 auto 56px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.2s ease 1.1s;
+}
+.hero-desc.visible { opacity: 1; transform: translateY(0); }
+
+.hero-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 1.2s ease 2s;
+}
+.hero-scroll-cue.visible { opacity: 0.5; }
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(180deg, transparent, var(--rose-gold), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%,100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(1.3); opacity: 1; }
+}
+.scroll-label {
+  font-family: var(--ff-fine);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+/* floating sparkle stars in hero */
+.hero-star {
+  position: absolute;
+  pointer-events: none;
+  color: var(--gold);
+  font-size: 10px;
+  animation: twinkle-star ease-in-out infinite;
+  opacity: 0;
+}
+@keyframes twinkle-star {
+  0%,100% { opacity:0; transform:scale(0.5) rotate(0deg); }
+  50%      { opacity:0.7; transform:scale(1.2) rotate(180deg); }
+}
+
+/* ============================================================
+   LOVE LETTER SECTION
+   ============================================================ */
+#love-letter {
+  position: relative;
+  background: linear-gradient(160deg, #fdf5f0 0%, #faeaed 50%, #f8e8f2 100%);
+  padding: 120px 24px;
+  overflow: hidden;
+}
+
+.letter-bg-texture {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(212,112,138,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(201,169,110,0.07) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.letter-container {
+  max-width: 760px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.letter-ornament {
+  text-align: center;
+  font-size: 32px;
+  color: var(--rose-gold);
+  opacity: 0.4;
+  margin-bottom: 48px;
+  letter-spacing: 12px;
+}
+
+.letter-heading {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 300;
+  color: var(--text-dark);
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.letter-subheading {
+  font-family: var(--ff-body);
+  font-style: italic;
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--rose);
+  text-align: center;
+  margin-bottom: 64px;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+/* The letter card */
+.letter-card {
+  background: rgba(255,250,246,0.75);
+  border: 1px solid rgba(200,180,170,0.3);
+  border-radius: 2px;
+  padding: clamp(32px, 5vw, 72px);
+  box-shadow: 0 20px 80px rgba(180,90,110,0.1), 0 2px 0 rgba(201,169,110,0.15);
+  position: relative;
+}
+.letter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.letter-salutation {
+  font-family: var(--ff-body);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-style: italic;
+  color: var(--rose-dark);
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+
+.letter-body {
+  font-family: var(--ff-body);
+  font-size: clamp(15px, 2vw, 19px);
+  font-weight: 300;
+  color: var(--text-dark);
+  line-height: 2.1;
+  letter-spacing: 0.02em;
+  margin-bottom: 28px;
+}
+/* 
+  ✦ PERSONALISE: Replace the placeholder text in each .letter-body paragraph
+    with your own heartfelt message. Add as many paragraphs as you wish.
+*/
+.letter-body p { margin-bottom: 20px; }
+.letter-body p:last-child { margin-bottom: 0; }
+
+.letter-signature {
+  font-family: var(--ff-body);
+  font-size: clamp(14px, 2vw, 17px);
+  font-style: italic;
+  color: var(--rose-gold);
+  margin-top: 40px;
+  border-top: 1px solid rgba(200,132,106,0.2);
+  padding-top: 28px;
+  text-align: right;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   GALLERY SECTION
+   ============================================================ */
+#gallery {
+  padding: 120px 24px;
+  background: var(--pearl);
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(240,200,215,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(26px, 4.5vw, 48px);
+  font-weight: 300;
+  color: var(--text-dark);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  font-family: var(--ff-body);
+  font-size: clamp(13px, 1.8vw, 17px);
+  font-style: italic;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+}
+
+/* Masonry grid */
+.gallery-grid {
+  columns: 3;
+  column-gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 768px) {
+  .gallery-grid { columns: 2; column-gap: 14px; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { columns: 1; }
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(40px) rotate(-1deg);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.16,1,.3,1);
+  cursor: none;
+}
+.gallery-item:nth-child(even) { transform: translateY(40px) rotate(1deg); }
+.gallery-item.visible { opacity: 1; transform: translateY(0) rotate(0); }
+
+/* Polaroid frame */
+.polaroid {
+  background: #fff;
+  padding: 12px 12px 36px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.07);
+  transition: transform 0.45s cubic-bezier(.34,1.56,.64,1), box-shadow 0.45s ease;
+  position: relative;
+}
+.gallery-item:hover .polaroid {
+  transform: scale(1.04) rotate(-1deg);
+  box-shadow: 0 20px 60px rgba(180,80,110,0.2), 0 4px 12px rgba(0,0,0,0.08);
+  z-index: 10;
+}
+.gallery-item:nth-child(odd):hover .polaroid { transform: scale(1.04) rotate(1.5deg); }
+
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, var(--blush-mid) 0%, var(--champagne) 100%);
+}
+
+/* Placeholder photo areas */
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #f9e4ec 0%, #f5e6c8 100%);
+  position: relative;
+  overflow: hidden;
+}
+.photo-placeholder::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 60%);
+}
+.placeholder-icon {
+  font-size: 28px;
+  opacity: 0.4;
+  position: relative; z-index: 1;
+}
+.placeholder-text {
+  font-family: var(--ff-fine);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0.6;
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.polaroid-caption {
+  text-align: center;
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-light);
+  padding-top: 8px;
+  letter-spacing: 0.04em;
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed; inset: 0;
+  z-index: 8000;
+  background: rgba(12,5,8,0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  backdrop-filter: blur(12px);
+}
+#lightbox.open { opacity: 1; pointer-events: all; }
+#lightbox-img {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border: 1px solid rgba(200,132,106,0.3);
+  box-shadow: 0 0 100px rgba(200,100,120,0.2);
+}
+#lightbox-close {
+  position: absolute;
+  top: 24px; right: 32px;
+  font-size: 24px;
+  color: rgba(240,200,210,0.7);
+  cursor: none;
+  background: none; border: none;
+  font-family: var(--ff-fine);
+  font-weight: 100;
+  transition: color 0.3s;
+}
+#lightbox-close:hover { color: #fff; }
+
+/* ============================================================
+   TIMELINE SECTION
+   ============================================================ */
+#timeline {
+  padding: 120px 24px;
+  background: linear-gradient(160deg, #faeaee 0%, #f8e4f0 50%, #f5dfe8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-container {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  padding-top: 20px;
+}
+
+/* Vertical line */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, var(--rose-gold-lt) 10%, var(--rose-gold-lt) 90%, transparent 100%);
+  transform: translateX(-50%);
+}
+@media (max-width: 600px) {
+  .timeline-line { left: 20px; }
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 72px;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.16,1,.3,1);
+}
+.timeline-item:nth-child(odd)  { flex-direction: row-reverse; transform: translateX(40px); }
+.timeline-item:nth-child(even) { transform: translateX(-40px); }
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+@media (max-width: 600px) {
+  .timeline-item,
+  .timeline-item:nth-child(odd) {
+    flex-direction: column;
+    padding-left: 48px;
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--rose-gold);
+  border: 2px solid var(--pearl);
+  box-shadow: 0 0 0 3px rgba(200,132,106,0.25);
+  transform: translateX(-50%);
+  z-index: 2;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.timeline-item:hover .timeline-node {
+  transform: translateX(-50%) scale(1.4);
+  box-shadow: 0 0 0 6px rgba(200,132,106,0.2);
+}
+@media (max-width: 600px) {
+  .timeline-node { left: 20px; top: 6px; }
+}
+
+.timeline-content {
+  width: calc(50% - 32px);
+  background: rgba(255,252,250,0.8);
+  border: 1px solid rgba(200,180,170,0.25);
+  border-radius: 2px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 40px rgba(180,80,110,0.07);
+  backdrop-filter: blur(10px);
+  margin: 0 16px;
+}
+@media (max-width: 600px) {
+  .timeline-content { width: 100%; margin: 0; }
+}
+
+.timeline-year {
+  font-family: var(--ff-display);
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--rose);
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+.timeline-title {
+  font-family: var(--ff-display);
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 300;
+  color: var(--text-dark);
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+.timeline-desc {
+  font-family: var(--ff-body);
+  font-size: clamp(13px, 1.8vw, 16px);
+  color: var(--text-mid);
+  line-height: 1.85;
+  font-style: italic;
+}
+/*
+  ✦ PERSONALISE: Update each timeline item's year, title, and description
+    with real memories and milestones from her life.
+*/
+
+/* ============================================================
+   18 REASONS SECTION
+   ============================================================ */
+#reasons {
+  padding: 120px 24px;
+  background: var(--pearl-warm);
+  position: relative;
+  overflow: hidden;
+}
+
+.reasons-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(230,150,180,0.09) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 50%, rgba(201,169,110,0.09) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 600px) {
+  .reasons-grid { grid-template-columns: repeat(2,1fr); gap: 14px; }
+}
+
+/* Flip card */
+.reason-card {
+  perspective: 1000px;
+  height: 200px;
+  cursor: none;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.16,1,.3,1);
+}
+.reason-card.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+.card-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(.45,.05,.55,.95);
+}
+.reason-card.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 1px solid rgba(200,180,170,0.28);
+}
+
+.card-front {
+  background: rgba(255,252,250,0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 32px rgba(180,80,110,0.08);
+  transition: box-shadow 0.4s ease;
+}
+.reason-card:hover .card-front {
+  box-shadow: 0 14px 50px rgba(180,80,110,0.14);
+}
+
+.card-number {
+  font-family: var(--ff-display);
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--blush-deep);
+  opacity: 0.55;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.card-hint {
+  font-family: var(--ff-fine);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0.6;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #f8dce8 0%, #f5e0d0 100%);
+  transform: rotateY(180deg);
+  border-color: rgba(200,132,106,0.3);
+  box-shadow: 0 6px 32px rgba(180,80,110,0.15);
+}
+.card-reason-text {
+  font-family: var(--ff-body);
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-style: italic;
+  color: var(--text-dark);
+  text-align: center;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+}
+/*
+  ✦ PERSONALISE: Edit each data-reason attribute on the .reason-card divs below
+    with your own 18 personal reasons.
+*/
+
+/* ============================================================
+   DREAMS SECTION
+   ============================================================ */
+#dreams {
+  min-height: 100vh;
+  padding: 120px 24px;
+  background: linear-gradient(160deg, #1a0a10 0%, #260d18 40%, #1e0d20 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stars-canvas {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+
+.dreams-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+}
+.dreams-glow-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(200,100,140,0.2) 0%, transparent 70%);
+  top: 20%; left: 20%;
+  animation: float-orb 12s ease-in-out infinite;
+}
+.dreams-glow-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+  bottom: 20%; right: 20%;
+  animation: float-orb 10s ease-in-out infinite 3s;
+}
+
+.dreams-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  width: 100%;
+  text-align: center;
+}
+
+.dreams-title {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 5vw, 58px);
+  font-weight: 300;
+  color: var(--blush);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.dreams-subtitle {
+  font-family: var(--ff-body);
+  font-size: clamp(14px, 2vw, 18px);
+  font-style: italic;
+  color: rgba(240,190,210,0.65);
+  margin-bottom: 72px;
+  letter-spacing: 0.04em;
+}
+
+.dreams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+  gap: 24px;
+}
+@media (max-width: 560px) {
+  .dreams-grid { grid-template-columns: 1fr; }
+}
+
+.dream-card {
+  background: rgba(255,230,240,0.06);
+  border: 1px solid rgba(200,150,180,0.18);
+  border-radius: 2px;
+  padding: 36px 32px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,220,235,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.16,1,.3,1), box-shadow 0.4s ease, background 0.4s ease;
+  text-align: left;
+}
+.dream-card.visible { opacity: 1; transform: translateY(0); }
+.dream-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255,230,240,0.1);
+  box-shadow: 0 20px 60px rgba(180,80,110,0.2), inset 0 1px 0 rgba(255,220,235,0.15);
+}
+
+.dream-icon {
+  font-size: 22px;
+  margin-bottom: 16px;
+  display: block;
+}
+.dream-title {
+  font-family: var(--ff-display);
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rose-gold-lt);
+  margin-bottom: 12px;
+}
+.dream-text {
+  font-family: var(--ff-body);
+  font-size: clamp(13px, 1.8vw, 16px);
+  font-style: italic;
+  color: rgba(240,210,220,0.75);
+  line-height: 1.85;
+}
+/*
+  ✦ PERSONALISE: Update each dream card with her actual dreams and aspirations.
+*/
+
+/* ============================================================
+   SECRET SURPRISE BUTTON
+   ============================================================ */
+#secret-trigger-zone {
+  position: relative;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #1e0d20 0%, #faeaee 100%);
+}
+#secret-btn {
+  width: 12px; height: 12px;
+  background: transparent;
+  border: 1px solid rgba(200,132,106,0.3);
+  border-radius: 50%;
+  cursor: none;
+  transition: all 0.6s ease;
+  position: relative;
+}
+#secret-btn::after {
+  content: '';
+  position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,132,106,0.15);
+  transition: all 0.6s ease;
+}
+#secret-btn:hover {
+  background: var(--rose-gold);
+  border-color: var(--rose-gold);
+  box-shadow: 0 0 20px rgba(200,132,106,0.5);
+  transform: scale(1.5);
+}
+#secret-btn:hover::after {
+  inset: -12px;
+  border-color: rgba(200,132,106,0.3);
+}
+
+/* Secret Modal */
+#secret-modal {
+  position: fixed; inset: 0;
+  z-index: 8500;
+  background: rgba(10,3,6,0.97);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  overflow: hidden;
+}
+#secret-modal.open { opacity: 1; pointer-events: all; }
+
+.secret-hearts {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.s-heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 20px;
+  animation: rise-heart ease-in forwards;
+  opacity: 0;
+}
+@keyframes rise-heart {
+  0%   { transform: translateY(0) scale(0.5) rotate(-15deg); opacity: 0; }
+  20%  { opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(1.2) rotate(15deg); opacity: 0; }
+}
+
+.secret-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 640px;
+  padding: 40px 24px;
+}
+.secret-emoji { font-size: 56px; margin-bottom: 32px; animation: heartbeat 1.5s ease-in-out infinite; }
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+.secret-title {
+  font-family: var(--ff-display);
+  font-size: clamp(24px, 5vw, 52px);
+  font-weight: 300;
+  color: var(--blush);
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+.secret-msg {
+  font-family: var(--ff-body);
+  font-size: clamp(14px, 2vw, 19px);
+  font-style: italic;
+  color: rgba(240,200,215,0.8);
+  line-height: 2;
+  letter-spacing: 0.03em;
+  margin-bottom: 40px;
+}
+/*
+  ✦ PERSONALISE: This is the secret surprise message — make it count!
+*/
+#secret-close {
+  display: inline-block;
+  padding: 14px 42px;
+  border: 1px solid rgba(200,132,106,0.5);
+  background: transparent;
+  color: var(--rose-gold-lt);
+  font-family: var(--ff-fine);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.4s ease;
+}
+#secret-close:hover {
+  background: rgba(200,132,106,0.15);
+  border-color: var(--rose-gold-lt);
+  color: #fff;
+}
+
+/* ============================================================
+   FINAL CELEBRATION SECTION
+   ============================================================ */
+#finale {
+  min-height: 100vh;
+  padding: 120px 24px;
+  background: linear-gradient(160deg, #fdf0f5 0%, #fae4ee 35%, #f8dced 65%, #f5d5e8 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.finale-bg-1 {
+  position: absolute;
+  width: 80vw; height: 80vw;
+  max-width: 900px; max-height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230,160,190,0.25) 0%, transparent 60%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  filter: blur(60px);
+  animation: pulse-glow 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.finale-content { position: relative; z-index: 2; max-width: 820px; }
+
+.finale-pre {
+  font-family: var(--ff-fine);
+  font-size: 10px;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  color: var(--rose);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  margin-bottom: 28px;
+  display: block;
+}
+.finale-pre.visible { opacity: 0.75; transform: translateY(0); }
+
+.finale-main {
+  font-family: var(--ff-display);
+  font-size: clamp(34px, 7vw, 86px);
+  font-weight: 300;
+  color: var(--text-dark);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.finale-name-highlight {
+  display: block;
+  background: linear-gradient(135deg, var(--rose-dark), var(--rose-gold), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.finale-message {
+  font-family: var(--ff-body);
+  font-size: clamp(15px, 2.2vw, 21px);
+  font-style: italic;
+  color: var(--text-mid);
+  line-height: 2;
+  letter-spacing: 0.03em;
+  max-width: 640px;
+  margin: 0 auto 64px;
+}
+
+.finale-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 48px;
+  opacity: 0;
+  transition: opacity 1.2s ease 0.6s;
+}
+.finale-ornament.visible { opacity: 1; }
+.ornament-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ornament-line:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
+.ornament-diamond {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.finale-love {
+  font-family: var(--ff-body);
+  font-size: clamp(20px, 3.5vw, 36px);
+  font-style: italic;
+  color: var(--rose-dark);
+  letter-spacing: 0.06em;
+}
+
+/* Confetti canvas */
+#confetti-canvas {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================================
+   ANIMATIONS & KEYFRAMES
+   ============================================================ */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--rose-gold-lt), var(--rose));
+  border-radius: 2px;
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+::selection {
+  background: rgba(212,112,138,0.2);
+  color: var(--text-dark);
+}
+</style>
+</head>
+<body>
+
+<!-- ✦ CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ✦ PARTICLE CANVAS -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ====================================================
+     SECTION 1 — INTRO SCREEN
+     ==================================================== -->
+<div id="intro-screen">
+  <div id="intro-glow"></div>
+
+  <div id="intro-sparkles"></div>
+
+  <div id="intro-content">
+    <span class="intro-eyebrow"></span>
+    <h1 class="intro-title">
+      Your Eighteenth<br>Birthday
+    </h1>
+    <p class="intro-subtitle">Surprise, baby! Akala mo siguro wala akong website this year, no?</p>
+
+    <button id="begin-btn" onclick="beginExperience()">
+      <span class="btn-diamond"></span>
+      Click this, baby!
+      <span class="btn-diamond"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ====================================================
+     MAIN SITE WRAPPER
+     ==================================================== -->
+<div id="site-wrapper">
+
+  <!-- ====================================================
+       SECTION 2 — HERO
+       ==================================================== -->
+  <section id="hero">
+    <!-- Atmospheric orbs -->
+    <div class="hero-bg-orb hero-orb-1"></div>
+    <div class="hero-bg-orb hero-orb-2"></div>
+    <div class="hero-bg-orb hero-orb-3"></div>
+
+    <!-- Floating stars — JS will inject more -->
+    <div id="hero-stars"></div>
+
+    <div class="hero-content">
+      <!-- ✦ PERSONALISE: Replace "Jamila" with her actual name -->
+      <span class="hero-eyebrow" id="hero-eyebrow">June 7, 2008 · Your Eighteenth, Baby!</span>
+
+      <div class="reveal-text" id="hero-name-wrap">
+        <span>
+          <!-- ✦ Replace with her name -->
+          <span class="hero-name">Jamila</span>
+        </span>
+      </div>
+
+      <p class="hero-chapter" id="hero-chapter">A Decade and Eight</p>
+
+      <p class="hero-desc" id="hero-desc">
+        A celebration of beauty, dreams, growth,<br>
+        and the remarkable woman you are becoming.
+      </p>
+
+      <div class="hero-scroll-cue" id="scroll-cue">
+        <div class="scroll-line"></div>
+        <span class="scroll-label">Scroll down, love ko</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 3 — DIGITAL LOVE LETTER
+       ==================================================== -->
+  <section id="love-letter">
+    <div class="letter-bg-texture"></div>
+    <div class="letter-container">
+
+      <div class="letter-ornament fade-reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+      <div class="reveal-text fade-reveal">
+        <span class="section-label" style="text-align:center;display:block;">A Letter, Written With Love</span>
+      </div>
+      <h2 class="letter-heading fade-reveal">To You Jamila,<br>My Everything</h2>
+      <p class="letter-subheading fade-reveal">Read this slowly. It was written with every piece of my heart.</p>
+
+      <div class="gold-line fade-reveal"></div>
+
+      <div class="letter-card fade-reveal">
+        <!-- ✦ PERSONALISE: Replace every paragraph below with your own heartfelt message -->
+        <p class="letter-salutation">My dearest Jamila,</p>
+
+        <div class="letter-body">
+          <p>
+            There are moments in life that are so full of feeling they resist being put into words —
+            and yet here I am, trying to find the most beautiful words in the world, because nothing
+            less would be worthy of you. Today, as you step into your eighteenth year, I want you to
+            know something that I will repeat for the rest of my life; knowing you has been one of the
+            greatest privileges of mine, mahal ko.
+          </p>
+          <p>
+            I have seen you carry burdens far too heavy for your gentle shoulders, and still rise — softer, stronger, more
+            brilliant than before. You are not just beautiful, though you are breathtakingly so.
+            You are deep. You are fire wrapped in grace.
+          </p>
+          <p>
+            I know there have been moments that hurt, moments that scared you, moments that made you
+            question yourself. But through everything, you've continued moving forward. Maybe you don't always
+            see it, but I do. I see how strong you are. I see how much you've grown. I see the effort you put into
+            simply getting through difficult days. Proud ako sayo palagi, love ko!
+          </p>
+          <p>
+            Baby, eighteen na ikaw. I hope you keep believing in yourself and in all the
+            things you're capable of. Dream recklessly. Love fearlessly. Choose yourself and us, every
+            single time. And on the days that feel heavy — remember that somewhere, I believe
+            in you more than you can possibly comprehend.
+          </p>
+          <p>
+            Today is all about you, baby. I hope you spend this day smiling, feeling loved,
+            and realizing just how special you are to the people around you. 
+            As you turn eighteen, I don't wish for you to have a perfect life—I just wish for you to find happiness
+            in the little things, peace on the difficult days, and the strength to keep going whenever life gets tough.
+            No matter what happens, I hope you continue believing in yourself the way I believe in you.
+            You have so many beautiful things ahead of you, and I can't wait to see all the places life takes you.
+            Happy birthday, my love! May your brings you joy and full of love.
+          </p>
+        </div>
+
+        <p class="letter-signature">
+          Forever yours,<br>
+          <!-- ✦ Replace with your name or nickname -->
+          Kyle &nbsp;✦
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <!-- ====================================================
+       SECTION 5 — TIMELINE
+       ==================================================== -->
+  <section id="timeline">
+    <div class="section-header">
+      <span class="section-label fade-reveal">Your Journey</span>
+      <h2 class="section-title fade-reveal">I love you, baby!</h2>
+      <p class="section-subtitle fade-reveal">Honestly, hindi ko na alam kung anong ilalagay ko rito. hahahaha.</p>
+      <div class="gold-line fade-reveal"></div>
+    </div>
+
+    <!--
+      ✦ PERSONALISE: Update year, title, and description for each timeline item.
+      Add or remove .timeline-item blocks as needed.
+    -->
+    <div class="timeline-container">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">June 7, 2008</p>
+          <h3 class="timeline-title">The World Welcomed You</h3>
+          <p class="timeline-desc">
+            The world welcomed you, my love, and from that moment on, everything felt a little more alive. 
+            You were born full of love, with a kind soul, a pure heart, and a genuine spirit
+            na hindi mo basta makikita sa kahit sino. There's something about you that feels comforting 
+            without even trying—like you were always meant to bring light, care, and warmth into people's lives just by existing.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">Early Childhood</p>
+          <h3 class="timeline-title">The Years of Wonder</h3>
+          <p class="timeline-desc">
+            Curious eyes, endless questions, and laughter that could fill any room. 
+            A little girl na kahit simple lang ang mundo, she always saw magic in everything 
+            she touched—like everything around her had meaning, beauty, and life in it.
+            You were so cute, milang. I love you so much.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">Growing Up</p>
+          <h3 class="timeline-title">Finding Her Voice</h3>
+          <p class="timeline-desc">
+            You started discovering what you love, what excites you, and the things that make your heart race without even thinking.
+            Every step you took wasn't loud or rushed—it was quiet, but it was real. Dahan-dahan, 
+            you were becoming yourself, learning who you are and who you want to be, my journalist.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">The Teenage Years</p>
+          <h3 class="timeline-title">Beauty in Every Storm</h3>
+          <p class="timeline-desc">
+            You went through things na could've easily broken you, pero hindi ka nagpa-break. 
+            Instead, you grew through it all. You learned, you felt everything deeply, and still you kept going 
+            kahit minsan sobrang bigat na. And somehow, you bloomed—fierce, graceful, and still so luminously yourself, 
+            kahit sa gitna ng lahat ng storms na dumaan sayo. You are indeed GRACEful, baby.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">Today · 2025</p>
+          <h3 class="timeline-title">Eighteen & Radiant</h3>
+          <p class="timeline-desc">
+            And here you are, my love. Eighteen na. Whole, beautiful, 
+            and standing quietly at the start of something new and unknown.
+            I don't have the perfect words, but I hope you feel how proud I am of you. 
+            You've come so far, and you stayed soft, kind, and real through it all.
+            Sana alam mo kung gaano ako ka-proud sayo.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-node"></div>
+        <div class="timeline-content">
+          <p class="timeline-year">The Future</p>
+          <h3 class="timeline-title">Everything You'll Become</h3>
+          <p class="timeline-desc">
+            The world doesn't know yet what it's about to receive.
+            But we do. And we cannot wait to watch you rise.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 6 — 18 REASONS
+       ==================================================== -->
+  <section id="reasons">
+    <div class="reasons-bg"></div>
+
+    <div class="section-header">
+      <span class="section-label fade-reveal">A Numbered Love</span>
+      <h2 class="section-title fade-reveal">18 Reasons You Are<br>Extraordinary</h2>
+      <p class="section-subtitle fade-reveal">Pindot mo lahat yan love, ko</p>
+      <div class="gold-line fade-reveal"></div>
+    </div>
+
+    <!--
+      ✦ PERSONALISE: Update each data-reason with your own personal reasons.
+      Keep them heartfelt, specific, and real.
+    -->
+    <div class="reasons-grid" id="reasons-grid">
+
+      <div class="reason-card" data-num="01" data-reason="Your laugh is the most genuinely joyful sound I've ever heard — nakaka-inlove.">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <p class="card-number">01</p>
+            <p class="card-hint">Tap to reveal</p>
+          </div>
+          <div class="card-face card-back">
+            <p class="card-reason-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="02" data-reason="The way you care for the people you love — deeply, quietly. The way you understand them — is a rare and beautiful gift.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">02</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="03" data-reason="Your strength, love. You have faced hard things with a grace that leaves me in awe every single time.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">03</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="04" data-reason="You move through the world with a gentle kind of wonder, always noticing the small details others often miss, and somehow making everything feel more meaningful just by the way you see it. Sobrang lalim.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">04</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="05" data-reason="Your Courage, my love. Even when it's hard, you keep choosing na magpatuloy — and that what makes you extraordinary.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">05</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="06" data-reason="You love in a way that feels safe, soft, and real—never rushed, never fake, always sincere.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">06</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="07" data-reason="Your empathy. You feel the world deeply — for others as much as for yourself — and the world is better for it.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">07</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="08" data-reason="You are braver than you know. Every time you've been afraid and done it anyway — that is so strong of you. hindi mo man nanonotice, pero ako, i see it all.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">08</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="09" data-reason="Your sense of humour. The way you can make anything funny without even trying — sobrang witty ng love ko">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">09</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="10" data-reason="You grow quietly through things that could've easily broken you, sobrang nakaka-proud.">
+        <div class="card-inner">t certain
+          <div class="card-face card-front"><p class="card-number">10</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="11" data-reason="You stay kind, even when the world doesn't always treat you gently, kahit laging unfair ang universe for you">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">11</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="12" data-reason="Your beauty — not just the kind the world sees first, but the kind that lives in everything you do, say, and choose.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">12</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="13" data-reason="You are gentle in a world that can be so harsh. Napakalambot ng puso.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">13</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="14" data-reason="You give comfort in a way that feels natural, like it was always part of who you are.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">14</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="15" data-reason="The small, big, and quiet battles you went through pero nalagpasan mo lahat. I'm so proud of you!.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">15</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="16" data-reason="Your efforts, my love. You keep giving your all, giving your best sa lahat ng mga bagay na ginagawa mo.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">16</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="17" data-reason="Your resilience. You have been through things that tried to dim you, You have a heart that stays soft despite everything you've been through.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">17</p><p class="card-hint">Tap to reveal</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+      <div class="reason-card" data-num="18" data-reason="And most of all, you are you—no one else could ever replace that — and there is no one in the world I would rather spend every moment with. Happy 18th birthday, my love love.">
+        <div class="card-inner">
+          <div class="card-face card-front"><p class="card-number">18</p><p class="card-hint">Tap to reveal ✦</p></div>
+          <div class="card-face card-back"><p class="card-reason-text"></p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 7 — DREAMS & FUTURE
+       ==================================================== -->
+  <section id="dreams">
+    <canvas class="stars-canvas" id="stars-canvas"></canvas>
+    <div class="dreams-glow dreams-glow-1"></div>
+    <div class="dreams-glow dreams-glow-2"></div>
+
+    <div class="dreams-content">
+      <span class="section-label fade-reveal" style="color:rgba(230,160,185,0.7)">The Road Ahead</span>
+      <h2 class="dreams-title fade-reveal">Everything<br>Waiting For You</h2>
+      <p class="dreams-subtitle fade-reveal">The universe has been quietly setting the stage.</p>
+      <div class="gold-line fade-reveal"></div>
+
+      <!--
+        ✦ PERSONALISE: Update each dream card with her actual dreams, goals, and aspirations.
+        Use things she has told you, things you know about her.
+      -->
+      <div class="dreams-grid">
+
+        <div class="dream-card">
+          <span class="dream-icon">🌍</span>
+          <p class="dream-title">Adventures Ahead</p>
+          <p class="dream-text">
+            Every place you'll get to see, every sunrise I'll get to witness with you 
+            in different moments of your life, every small adventure where I get to watch you grow and glow. 
+            The world is waiting for you, my love—and I know I'll always be proud to see where you go and who you become.
+            Nandito ako sa bawat path na ittake mo.
+          </p>
+        </div>
+
+        <div class="dream-card">
+          <span class="dream-icon">📚</span>
+          <p class="dream-title">Her Purpose</p>
+          <p class="dream-text">
+            The life I see you slowly stepping into—the things I know you were meant for, even if you don't see it fully yet. 
+            The kind of purpose where I know you'll shine, not because you're trying hard,
+            but because it comes naturally from who you are. And I'll be here, always believing in you. Mahal na mahal kita.
+          </p>
+        </div>
+
+        <div class="dream-card">
+          <span class="dream-icon">💫</span>
+          <p class="dream-title">Becoming</p>
+          <p class="dream-text">
+            Every version of you that I haven't met yet but already admire. 
+            I see you growing into someone even more gentle, more strong, more sincere. 
+            And I know I'll keep falling in love with every new version of you that life reveals.
+            I will never get tired of loving you, baby ko.
+          </p>
+        </div>
+
+        <div class="dream-card">
+          <span class="dream-icon">❤️</span>
+          <p class="dream-title">Love That Lasts</p>
+          <p class="dream-text">
+            The kind of love I want with you—steady, real, and deep. The kind of love where I choose you every day, 
+            and alam ko na you'll choose me too in your own way. A love that doesn't rush, doesn't break easily, 
+            and feels like home for both of us.
+          </p>
+        </div>
+
+        <div class="dream-card">
+          <span class="dream-icon">✨</span>
+          <p class="dream-title">Joy, Simply</p>
+          <p class="dream-text">
+            The quiet happiness I feel just seeing you at peace, smiling, and being yourself. 
+            Even in the simplest moments with you, I realize how enough it already is for me. 
+            Hindi ko kailangan ng kahit ano—just you, being okay, being you, and me getting to be there beside you, 
+            loving you quietly and sincerely.
+          </p>
+        </div>
+
+        <div class="dream-card">
+          <span class="dream-icon">🌸</span>
+          <p class="dream-title">Legacy</p>
+          <p class="dream-text">
+            The way you love and exist already leaves something in me that I'll never forget. 
+            I see how you make life softer, how you make love feel real just by being who you are. 
+            And me, sobrang swerte ko na I get to love you, witness you, and be part of your life
+            while you become the best version of yourself.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       SECTION 8 — SECRET SURPRISE TRIGGER
+       ==================================================== -->
+  <div id="secret-trigger-zone">
+    <button id="secret-btn" title="..."></button>
+  </div>
+
+  <!-- ====================================================
+       SECTION 9 — FINALE
+       ==================================================== -->
+  <section id="finale">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="finale-bg-1"></div>
+
+    <div class="finale-content">
+      <span class="finale-pre fade-reveal">For the one who holds my entire world —</span>
+
+      <div class="reveal-text fade-reveal">
+        <span>
+          <h2 class="finale-main">
+            Happy 18th Birthday,
+            <span class="finale-name-highlight">
+              <!-- ✦ Replace with her name -->
+              My Love.
+            </span>
+          </h2>
+        </span>
+      </div>
+
+      <div class="finale-ornament fade-reveal">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+
+      <!--
+        ✦ PERSONALISE: Replace this with your final, deeply personal closing message.
+        This is the last thing she reads. Make it unforgettable.
+      -->
+      <p class="finale-message fade-reveal">
+        You've turned eighteen trips around the sun into something so beautiful, my love, hindi ko na alam paano siya i-express fully in words. 
+        Every time I think about you, I'm just reminded how lucky I am to know you, to love you, and to witness who you're slowly becoming.
+        This isn't an ending for you—it's the start of something bigger, something meaningful, something truly yours. 
+        And I hope you never forget na ang dami pang good things na naghihintay sayo in life.
+
+       I love you. More than words can properly carry, more than anything I can fully explain, 
+       but I hope ramdam mo un in the way I stay, the way I care, and the way I always choose you.
+       And for your eighteenth year, I just wish you peace, softness, and genuine happiness. 
+       Yung kind of happiness na hindi maingay, pero totoo. Yung ikaw lang, okay ka, loved ka, and safe ka.
+
+       Malapit na tayong magkita, I'll see you there, baby!
+      </p>
+
+      <p class="finale-love fade-reveal">
+        ✦ &nbsp; With all my love, always &nbsp; ✦
+      </p>
+    </div>
+  </section>
+
+</div><!-- end #site-wrapper -->
+
+<!-- ====================================================
+     SECRET MODAL
+     ==================================================== -->
+<div id="secret-modal">
+  <div class="secret-hearts" id="secret-hearts"></div>
+  <div class="secret-content">
+    <div class="secret-emoji">💝</div>
+    <h2 class="secret-title">You Found It.</h2>
+    <!--
+      ✦ PERSONALISE: This is the secret surprise message.
+      Make it the most intimate, personal thing on the whole site.
+      Only someone who truly explores will find this.
+    -->
+    <p class="secret-msg">
+      This little secret was hidden here — because even in a world
+      of beautiful things, you always find the hidden magic that others miss.
+      That is one of a thousand reasons I love you.
+      <br><br>
+      No matter where life takes you, where the years lead,
+      how far the road goes — my love for you is the one thing
+      that will never, not once, need to be found.
+      It was always here. It will always be here.
+      <br><br>
+      Happy birthday, my love. This is all yours.
+      <br><br>
+      — Kyle 💗
+    </p>
+    <button id="secret-close" onclick="closeSecret()">Close &nbsp; ✦</button>
+  </div>
+</div>
+
+<!-- ====================================================
+     JAVASCRIPT
+     ==================================================== -->
+<script>
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = -100, my = -100, rx = -100, ry = -100;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('button, .reason-card, .gallery-item, .dream-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    ring.style.width  = '60px';
+    ring.style.height = '60px';
+    ring.style.borderColor = 'rgba(200,132,106,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.width  = '36px';
+    ring.style.height = '36px';
+    ring.style.borderColor = 'rgba(200,132,106,0.5)';
+  });
+});
+
+/* ============================================================
+   FLOATING PARTICLES (background canvas)
+   ============================================================ */
+const pCanvas  = document.getElementById('particle-canvas');
+const pCtx     = pCanvas.getContext('2d');
+let particles  = [];
+
+function resizeParticleCanvas() {
+  pCanvas.width  = window.innerWidth;
+  pCanvas.height = window.innerHeight;
+}
+resizeParticleCanvas();
+window.addEventListener('resize', resizeParticleCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x    = Math.random() * pCanvas.width;
+    this.y    = Math.random() * pCanvas.height;
+    this.vx   = (Math.random() - 0.5) * 0.3;
+    this.vy   = -Math.random() * 0.5 - 0.1;
+    this.r    = Math.random() * 2 + 0.5;
+    this.life = 0;
+    this.maxLife = Math.random() * 200 + 100;
+    const colors = ['rgba(200,132,106,', 'rgba(212,112,138,', 'rgba(201,169,110,', 'rgba(240,190,215,'];
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.life++;
+    if (this.life > this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    const a = Math.sin((this.life / this.maxLife) * Math.PI) * 0.5;
+    pCtx.beginPath();
+    pCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    pCtx.fillStyle = this.color + a + ')';
+    pCtx.fill();
+  }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+function animParticles() {
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+/* ============================================================
+   INTRO SPARKLES
+   ============================================================ */
+const sparkContainer = document.getElementById('intro-sparkles');
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('div');
+  s.className = 'i-spark';
+  s.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${Math.random() * 3 + 1}px;
+    height: ${Math.random() * 3 + 1}px;
+    animation-duration: ${Math.random() * 6 + 4}s;
+    animation-delay: ${Math.random() * 5}s;
+    opacity: ${Math.random() * 0.6 + 0.2};
+  `;
+  sparkContainer.appendChild(s);
+}
+
+/* ============================================================
+   BEGIN EXPERIENCE
+   ============================================================ */
+function beginExperience() {
+  const intro = document.getElementById('intro-screen');
+  const site  = document.getElementById('site-wrapper');
+
+  intro.classList.add('hidden');
+  setTimeout(() => {
+    site.classList.add('revealed');
+    intro.style.display = 'none';
+    triggerHeroAnimations();
+  }, 1400);
+}
+
+/* ============================================================
+   HERO ANIMATIONS
+   ============================================================ */
+function triggerHeroAnimations() {
+  // Staggered hero reveals
+  setTimeout(() => document.getElementById('hero-eyebrow').classList.add('visible'),   300);
+  setTimeout(() => {
+    const wrap = document.getElementById('hero-name-wrap');
+    wrap.classList.add('visible');
+  }, 600);
+  setTimeout(() => document.getElementById('hero-chapter').classList.add('visible'),    1000);
+  setTimeout(() => document.getElementById('hero-desc').classList.add('visible'),       1300);
+  setTimeout(() => document.getElementById('scroll-cue').classList.add('visible'),      2000);
+
+  // Hero floating stars
+  const heroStars = document.getElementById('hero-stars');
+  const positions = [
+    [8,12],[85,18],[15,75],[90,60],[50,8],[25,45],[72,30],[40,85],[60,55],[5,50]
+  ];
+  positions.forEach(([l,t], i) => {
+    const star = document.createElement('div');
+    star.className = 'hero-star';
+    star.style.cssText = `
+      left:${l}%; top:${t}%;
+      animation-duration:${2.5 + Math.random()*3}s;
+      animation-delay:${i*0.4 + Math.random()*2}s;
+    `;
+    star.innerHTML = ['✦','✧','⋆','✶'][Math.floor(Math.random()*4)];
+    heroStars.appendChild(star);
+  });
+}
+
+/* ============================================================
+   SCROLL OBSERVER — Reveal animations
+   ============================================================ */
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -60px 0px' };
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+// Observe all reveal-able elements
+document.querySelectorAll('.fade-reveal, .reveal-text, .timeline-item').forEach(el => {
+  revealObserver.observe(el);
+});
+
+// Gallery items — staggered
+const galleryObserver = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      galleryObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.gallery-item').forEach(el => galleryObserver.observe(el));
+
+// Reason cards — staggered
+const reasonObserver = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      reasonObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.reason-card').forEach(el => reasonObserver.observe(el));
+
+// Dream cards
+const dreamObserver = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 150);
+      dreamObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.dream-card').forEach(el => dreamObserver.observe(el));
+
+/* ============================================================
+   REASON CARDS — Flip & Populate
+   ============================================================ */
+document.querySelectorAll('.reason-card').forEach(card => {
+  // Inject reason text into back
+  const reason = card.getAttribute('data-reason');
+  card.querySelector('.card-reason-text').textContent = reason;
+
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+  });
+});
+
+/* ============================================================
+   GALLERY LIGHTBOX
+   ============================================================ */
+function openLightbox(polaroid) {
+  const img  = polaroid.querySelector('img');
+  const ph   = polaroid.querySelector('.photo-placeholder');
+  const lb   = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+
+  if (img) {
+    lbImg.src = img.src;
+    lbImg.style.display = 'block';
+    lb.classList.add('open');
+  }
+  // Placeholder cards don't open lightbox (no real image)
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeLightbox(); closeSecret(); }
+});
+
+/* ============================================================
+   STARS CANVAS (dreams section)
+   ============================================================ */
+const sCanvas = document.getElementById('stars-canvas');
+const sCtx    = sCanvas.getContext('2d');
+let stars = [];
+
+function resizeStarCanvas() {
+  const dreams = document.getElementById('dreams');
+  sCanvas.width  = dreams.offsetWidth;
+  sCanvas.height = dreams.offsetHeight;
+}
+window.addEventListener('resize', resizeStarCanvas);
+setTimeout(resizeStarCanvas, 100);
+
+class Star {
+  constructor() {
+    this.x     = Math.random() * sCanvas.width;
+    this.y     = Math.random() * sCanvas.height;
+    this.r     = Math.random() * 1.5 + 0.2;
+    this.base  = Math.random() * 0.7 + 0.2;
+    this.speed = Math.random() * 0.02 + 0.005;
+    this.phase = Math.random() * Math.PI * 2;
+  }
+  draw(t) {
+    const a = this.base + Math.sin(t * this.speed + this.phase) * 0.3;
+    sCtx.beginPath();
+    sCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    sCtx.fillStyle = `rgba(240,200,220,${a})`;
+    sCtx.fill();
+  }
+}
+
+for (let i = 0; i < 200; i++) stars.push(new Star());
+
+let sT = 0;
+function animStars() {
+  sT++;
+  sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+  stars.forEach(s => s.draw(sT));
+  requestAnimationFrame(animStars);
+}
+animStars();
+
+/* ============================================================
+   SECRET BUTTON
+   ============================================================ */
+document.getElementById('secret-btn').addEventListener('click', openSecret);
+
+function openSecret() {
+  const modal = document.getElementById('secret-modal');
+  modal.classList.add('open');
+  launchHearts();
+}
+
+function closeSecret() {
+  document.getElementById('secret-modal').classList.remove('open');
+}
+
+function launchHearts() {
+  const container = document.getElementById('secret-hearts');
+  container.innerHTML = '';
+  const emojis = ['💗','💖','💝','💕','🌸','✨','💞','🌹'];
+  for (let i = 0; i < 28; i++) {
+    const h = document.createElement('div');
+    h.className = 's-heart';
+    h.style.cssText = `
+      left: ${Math.random() * 100}%;
+      font-size: ${Math.random() * 18 + 14}px;
+      animation-duration: ${Math.random() * 3 + 2.5}s;
+      animation-delay: ${Math.random() * 2}s;
+    `;
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    container.appendChild(h);
+  }
+}
+
+/* ============================================================
+   CONFETTI (finale)
+   ============================================================ */
+const ccCanvas = document.getElementById('confetti-canvas');
+const ccCtx    = ccCanvas.getContext('2d');
+let confettiPieces = [];
+let confettiActive = false;
+
+function resizeConfetti() {
+  const finale = document.getElementById('finale');
+  ccCanvas.width  = finale.offsetWidth;
+  ccCanvas.height = finale.offsetHeight;
+}
+window.addEventListener('resize', resizeConfetti);
+setTimeout(resizeConfetti, 100);
+
+const confettiColors = [
+  '#e8a0bb','#d4708a','#c9a96e','#f5e6c8',
+  '#f2c9d8','#c8846a','#e8b4a0','#f9e4ec'
+];
+
+class Confetti {
+  constructor() {
+    this.x      = Math.random() * ccCanvas.width;
+    this.y      = -20;
+    this.w      = Math.random() * 10 + 4;
+    this.h      = Math.random() * 5 + 2;
+    this.color  = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    this.vx     = (Math.random() - 0.5) * 2;
+    this.vy     = Math.random() * 3 + 1.5;
+    this.angle  = Math.random() * Math.PI * 2;
+    this.spin   = (Math.random() - 0.5) * 0.15;
+    this.opacity = Math.random() * 0.6 + 0.4;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.angle += this.spin;
+    if (this.y > ccCanvas.height + 20) {
+      this.y = -20;
+      this.x = Math.random() * ccCanvas.width;
+    }
+  }
+  draw() {
+    ccCtx.save();
+    ccCtx.translate(this.x, this.y);
+    ccCtx.rotate(this.angle);
+    ccCtx.globalAlpha = this.opacity;
+    ccCtx.fillStyle   = this.color;
+    ccCtx.fillRect(-this.w/2, -this.h/2, this.w, this.h);
+    ccCtx.restore();
+  }
+}
+
+for (let i = 0; i < 90; i++) {
+  const c = new Confetti();
+  c.y = Math.random() * ccCanvas.height; // start spread
+  confettiPieces.push(c);
+}
+
+function animConfetti() {
+  if (!confettiActive) return;
+  ccCtx.clearRect(0, 0, ccCanvas.width, ccCanvas.height);
+  confettiPieces.forEach(c => { c.update(); c.draw(); });
+  requestAnimationFrame(animConfetti);
+}
+
+// Start confetti when finale is visible
+const finaleObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !confettiActive) {
+    confettiActive = true;
+    resizeConfetti();
+    animConfetti();
+  }
+}, { threshold: 0.2 });
+finaleObserver.observe(document.getElementById('finale'));
+
+/* ============================================================
+   PARALLAX on hero on scroll
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const hero    = document.getElementById('hero');
+  if (hero) {
+    hero.style.backgroundPositionY = `${scrollY * 0.3}px`;
+  }
+});
+</script>
+
+</body>
+</html>
